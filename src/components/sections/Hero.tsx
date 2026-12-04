@@ -14,19 +14,20 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[27rem_minmax(0,1fr)_24rem] lg:gap-0 lg:px-8 xl:grid-cols-[27rem_minmax(0,1fr)_28.75rem]">
-        {/* First in the DOM so phones show it above the headline; on desktop it
-            moves between the writing and the cards. -mb-8 trims the phone gap. */}
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_27rem_24rem] lg:gap-0 lg:px-8 xl:grid-cols-[minmax(0,1fr)_27rem_28.75rem] 2xl:grid-cols-[1.05fr_0.95fr] 2xl:gap-16">
+        {/* Above the headline on phones (-mb-8 trims that gap), left of the
+            writing on desktop. From 2xl there is room for it in the page margin,
+            so it leaves the grid and centres in the space beside the writing. */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="-mb-8 flex justify-center lg:relative lg:right-5 lg:order-2 lg:mb-0"
+          className="-mb-8 flex items-center justify-center lg:mb-0 2xl:absolute 2xl:inset-y-0 2xl:right-[calc(100%-2rem)] 2xl:w-[calc((100vw-100%)/2+2rem)]"
         >
           <HeroLogo />
         </motion.div>
 
-        <div className="text-center lg:order-1 lg:text-left">
+        <div className="text-center lg:text-left">
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -65,7 +66,7 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
-          className="mx-auto w-full max-w-md lg:order-3 lg:max-w-none"
+          className="mx-auto w-full max-w-md lg:max-w-none"
         >
           <SystemCards />
         </motion.div>
