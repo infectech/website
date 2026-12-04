@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SystemCards from "@/components/ui/SystemCards";
+import HeroLogo from "@/components/ui/HeroLogo";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -15,6 +16,15 @@ export default function Hero() {
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
         <div className="text-center lg:text-left">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE_OUT }}
+            className="mb-4 flex justify-center lg:-ml-14 lg:justify-start"
+          >
+            <HeroLogo />
+          </motion.div>
+
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
