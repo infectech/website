@@ -14,17 +14,19 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
-        <div className="text-center">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="mb-4 flex justify-center"
-          >
-            <HeroLogo />
-          </motion.div>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[27rem_minmax(0,1fr)_24rem] lg:gap-0 lg:px-8 xl:grid-cols-[27rem_minmax(0,1fr)_28.75rem]">
+        {/* First in the DOM so phones show it above the headline; on desktop it
+            moves between the writing and the cards. -mb-8 trims the phone gap. */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+          className="-mb-8 flex justify-center lg:order-2 lg:mb-0"
+        >
+          <HeroLogo />
+        </motion.div>
 
+        <div className="text-center lg:order-1 lg:text-left">
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -38,7 +40,7 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT }}
-            className="flex flex-col justify-center gap-4 sm:flex-row"
+            className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
           >
             <Link
               href="/contact"
@@ -63,7 +65,7 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
-          className="mx-auto w-full max-w-md lg:max-w-none"
+          className="mx-auto w-full max-w-md lg:order-3 lg:max-w-none"
         >
           <SystemCards />
         </motion.div>

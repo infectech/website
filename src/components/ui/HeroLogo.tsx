@@ -14,7 +14,7 @@ const InfectechLogo3D = dynamic(() => import("@/components/infectech-logo/Infect
  */
 export default function HeroLogo() {
   return (
-    <div className="size-40 brightness-[0.72] contrast-[1.35] sm:size-52">
+    <div className="size-40 brightness-[0.72] contrast-[1.35] sm:size-52 lg:size-36 xl:size-52">
       <InfectechLogo3D />
     </div>
   );
