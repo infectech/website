@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SystemCards from "@/components/ui/SystemCards";
-import HeroLogo from "@/components/ui/HeroLogo";
+import ChromeLogo from "@/components/ui/ChromeLogo";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -14,17 +14,16 @@ export default function Hero() {
 
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_27rem_24rem] lg:gap-0 lg:px-8 xl:grid-cols-[minmax(0,1fr)_27rem_28.75rem] 2xl:grid-cols-[1.05fr_0.95fr] 2xl:gap-16">
-        {/* Above the headline on phones (-mb-8 trims that gap), left of the
-            writing on desktop. From 2xl there is room for it in the page margin,
-            so it leaves the grid and centres in the space beside the writing. */}
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
+        {/* Phones and tablets only; on desktop the logo sits in the navbar.
+            -mb-8 trims the gap to the headline. */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="-mb-8 flex items-center justify-center lg:mb-0 2xl:absolute 2xl:inset-y-0 2xl:right-[calc(100%-2rem)] 2xl:w-[calc((100vw-100%)/2+2rem)]"
+          className="-mb-8 flex justify-center lg:hidden"
         >
-          <HeroLogo />
+          <ChromeLogo media="(width < 64rem)" className="size-40 sm:size-52" />
         </motion.div>
 
         <div className="text-center lg:text-left">

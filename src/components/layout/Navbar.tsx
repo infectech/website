@@ -12,6 +12,7 @@ import {
   type NavItem,
   type NavMenu,
 } from "@/components/layout/navigation";
+import ChromeLogo from "@/components/ui/ChromeLogo";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -239,6 +240,13 @@ export default function Navbar() {
       }`}
       onMouseLeave={scheduleClose}
     >
+      {/* Desktop only: the 3D mark at the left of the bar, level with the hero
+          headline (same max width and padding). It is laid over the nav so the
+          centred cluster does not move; -ml-3.5 offsets the empty canvas edge. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto hidden h-16 max-w-6xl items-center px-8 lg:flex">
+        <ChromeLogo media="(width >= 64rem)" className="pointer-events-auto -ml-3.5 size-14" />
+      </div>
+
       {/* Three tracks with equal outer columns, so the wordmark is centred on
           the viewport rather than on whichever nav group happens to be wider.
           Both groups are pulled in towards the wordmark rather than out to the
