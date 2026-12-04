@@ -15,12 +15,12 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
-        <div className="text-center lg:text-left">
+        <div className="text-center">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="mb-4 flex justify-center lg:-ml-14 lg:justify-start"
+            className="mb-4 flex justify-center"
           >
             <HeroLogo />
           </motion.div>
@@ -38,7 +38,7 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT }}
-            className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
+            className="flex flex-col justify-center gap-4 sm:flex-row"
           >
             <Link
               href="/contact"
