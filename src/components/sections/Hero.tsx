@@ -21,7 +21,7 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="-mb-8 flex justify-center lg:order-2 lg:mb-0"
+          className="-mb-8 flex justify-center lg:relative lg:right-5 lg:order-2 lg:mb-0"
         >
           <HeroLogo />
         </motion.div>
