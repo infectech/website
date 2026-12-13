@@ -65,6 +65,29 @@ const projects = [
     categories: ["E-Commerce"] as Category[],
   },
   {
+    title: "Orvaze",
+    tagline: "Premium minimalist menswear brand storefront",
+    industry: "E-Commerce / Fashion Retail",
+    description:
+      "An online store for a Bangladeshi menswear brand covering panjabi, shirts, pants, and pajama, with cash on delivery across all 64 districts and exchanges within 7 days.",
+    tech: ["E-commerce storefront", "Nationwide COD", "7-day exchanges"],
+    link: "https://orvaze.com",
+    logo: "/orvaze-wordmark.png",
+    logoWide: true,
+    categories: ["E-Commerce"] as Category[],
+  },
+  {
+    title: "Silverspace",
+    tagline: "Streetwear brand storefront with a living lookbook",
+    industry: "E-Commerce / Fashion Retail",
+    description:
+      "An online store for a clothing brand built around its drops: hoodies and tees organised into collections, a lookbook and timeline, new arrivals and offers, plus order tracking, reviews, and a product request form.",
+    tech: ["E-commerce storefront", "Collections & lookbook", "Order tracking"],
+    link: "https://silverspacefits.com",
+    logo: "/silverspace.png",
+    categories: ["E-Commerce"] as Category[],
+  },
+  {
     title: "Memoriqo",
     tagline: "Custom websites for life's biggest moments",
     industry: "Digital Gifting / Personal",
@@ -174,8 +197,16 @@ export default function PortfolioClient() {
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div className="flex items-start gap-3">
                     {p.logo && (
-                      <div className="w-14 h-14 rounded-xl border border-border bg-bg-surface flex items-center justify-center shrink-0 overflow-hidden">
-                        <Image src={p.logo} alt={`${p.title} logo`} width={44} height={44} className="object-contain" />
+                      <div
+                        className={`w-14 h-14 ${p.logoWide ? "w-auto px-3" : ""} rounded-xl border border-border bg-bg-surface flex items-center justify-center shrink-0 overflow-hidden`}
+                      >
+                        <Image
+                          src={p.logo}
+                          alt={`${p.title} logo`}
+                          width={p.logoWide ? 270 : 44}
+                          height={p.logoWide ? 50 : 44}
+                          className={p.logoWide ? "object-contain w-auto h-7 sm:h-9" : "object-contain"}
+                        />
                       </div>
                     )}
                     <div>
