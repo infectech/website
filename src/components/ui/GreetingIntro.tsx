@@ -112,7 +112,11 @@ export default function GreetingIntro() {
       animate={{ y: leaving ? "-100%" : "0%" }}
       transition={{ duration: EXIT_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
       id="greeting-intro"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg-primary pointer-events-none"
+      // Sized with dvh rather than bottom-0: iOS keeps a fixed element at the
+      // small-viewport height while the page is scroll-locked, but a swipe
+      // during the intro still collapses the address bar, uncovering a strip
+      // of the page below the panel. dvh follows the toolbar instead.
+      className="fixed inset-x-0 top-0 h-dvh z-[100] flex flex-col items-center justify-center bg-bg-primary pointer-events-none"
       aria-hidden="true"
     >
       {/* w-full matters: the wrapper would otherwise shrink to its widest
