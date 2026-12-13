@@ -16,16 +16,8 @@ type System = {
   seed: number;
 };
 
-/** The six systems. Destinations match the Work menu. */
+/** The systems shown. Destinations match the Work menu. */
 const SYSTEMS: System[] = [
-  {
-    domain: "HR Tech",
-    name: "AIHR",
-    status: "live",
-    href: "https://aihr.daffodilglobal.ai",
-    external: true,
-    seed: 0,
-  },
   {
     domain: "Commerce",
     name: "Rookiesdnmco",
@@ -43,18 +35,18 @@ const SYSTEMS: System[] = [
     seed: 4.8,
   },
   {
-    domain: "PropTech",
-    name: "Barighor",
-    status: "live",
-    href: "https://barighor.infec.tech/",
-    external: true,
-    seed: 7.1,
-  },
-  {
     domain: "Commerce",
     name: "Silverspacefits",
     status: "live",
     href: "https://silverspacefits.com",
+    external: true,
+    seed: 7.1,
+  },
+  {
+    domain: "PropTech",
+    name: "Barighor",
+    status: "live",
+    href: "https://barighor.infec.tech/",
     external: true,
     seed: 14.6,
   },
