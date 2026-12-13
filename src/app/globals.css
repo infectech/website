@@ -24,6 +24,13 @@
 
   --color-success: #16a34a;
   --color-warning: #d97706;
+
+  /* One hue per project category, used only as a thin accent (dots, labels,
+     hover borders). Deep enough to pass contrast at small text sizes. */
+  --color-group-product: #4338ca;
+  --color-group-store: #0f766e;
+  --color-group-client: #b45309;
+  --color-group-contribution: #be185d;
 }
 
 @theme inline {
@@ -42,6 +49,10 @@
   --color-border-hover: var(--color-border-hover);
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
+  --color-group-product: var(--color-group-product);
+  --color-group-store: var(--color-group-store);
+  --color-group-client: var(--color-group-client);
+  --color-group-contribution: var(--color-group-contribution);
   --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
