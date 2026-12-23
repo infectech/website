@@ -15,8 +15,10 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
-        <div className="text-center lg:text-left">
-          {/* Centred above the headline on every screen size, with breathing
+        {/* On desktop the narrower copy block keeps the centred logo directly
+            over the headline and buttons instead of over the wider grid column. */}
+        <div className="text-center lg:max-w-[27rem] lg:text-left">
+          {/* Centred above the copy block on every screen size, with breathing
               room between the two. */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
