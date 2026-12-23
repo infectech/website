@@ -31,8 +31,15 @@ function useMediaQuery(query: string) {
  * the size given by `className`, so nothing shifts when the logo arrives.
  * The chrome is lit for dark pages, so it is deepened to read on light ones.
  */
-export default function ChromeLogo({ media, className }: { media: string; className: string }) {
-  const active = useMediaQuery(media);
+export default function ChromeLogo({
+  media,
+  className,
+}: {
+  media?: string;
+  className: string;
+}) {
+  const matchesQuery = useMediaQuery(media ?? "(min-width: 0px)");
+  const active = media ? matchesQuery : true;
 
   return (
     <div className={`brightness-[0.72] contrast-[1.35] ${className}`}>

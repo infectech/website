@@ -15,18 +15,18 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
-        {/* Phones and tablets only; on desktop the logo sits in the navbar.
-            -mb-8 trims the gap to the headline. */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="-mb-8 flex justify-center lg:hidden"
-        >
-          <ChromeLogo media="(width < 64rem)" className="size-40 sm:size-52" />
-        </motion.div>
-
         <div className="text-center lg:text-left">
+          {/* Sits above the headline on every screen size. -mb-8 trims the gap
+              to the headline. */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE_OUT }}
+            className="-mb-8 flex justify-center lg:justify-start"
+          >
+            <ChromeLogo className="size-40 sm:size-52" />
+          </motion.div>
+
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 16, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
