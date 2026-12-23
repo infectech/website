@@ -116,7 +116,7 @@ export const MENUS: NavMenu[] = [
             icon: Workflow,
           },
           {
-            href: "/#tech-stack",
+            href: "/about#tech-stack",
             label: "Our Tech Stack",
             description: "60+ technologies in active use across live products.",
             icon: Boxes,
@@ -225,6 +225,12 @@ export const MENUS: NavMenu[] = [
             label: "Why Infectech",
             description: "Engineering first, security focused, built to scale.",
             icon: Sparkles,
+          },
+          {
+            href: "/about#tech-stack",
+            label: "Technology Infectech runs",
+            description: "The stack we build on across live products.",
+            icon: Boxes,
           },
         ],
       },

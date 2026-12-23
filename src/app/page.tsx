@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import TrustedBy from "@/components/sections/TrustedBy";
 import ServicesGrid from "@/components/sections/ServicesGrid";
-import TechStack from "@/components/sections/TechStack";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Process from "@/components/sections/Process";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
@@ -27,7 +26,6 @@ export default function HomePage() {
       <Hero />
       <TrustedBy />
       <ServicesGrid />
-      <TechStack />
       <WhyChooseUs />
       <Process />
       <FeaturedProjects />

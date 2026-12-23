@@ -53,20 +53,27 @@ export default function ContactClient() {
   return (
     <div className="pt-32 pb-24 bg-bg-primary">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-xl mb-10"
+        >
+          <h1 className="display-lg text-4xl sm:text-6xl text-ink mb-6 leading-tight">
+            Let&apos;s build something extraordinary.
+          </h1>
+          <p className="text-lg text-text-secondary leading-relaxed">
+            Tell us about your project. We reply within one business day
+            with next steps, not a sales pitch.
+          </p>
+        </motion.div>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="display-lg text-4xl sm:text-6xl text-ink mb-6 leading-tight">
-              Let&apos;s build something extraordinary.
-            </h1>
-            <p className="text-lg text-text-secondary leading-relaxed mb-10">
-              Tell us about your project. We reply within one business day
-              with next steps, not a sales pitch.
-            </p>
-
             <div className="space-y-5">
               <div className="flex gap-4 p-5 rounded-xl border border-border">
                 <div className="w-10 h-10 rounded-lg bg-bg-primary border border-border flex items-center justify-center shrink-0">
