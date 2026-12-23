@@ -16,13 +16,13 @@ export default function Hero() {
     <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
         <div className="text-center lg:text-left">
-          {/* Sits above the headline on every screen size. -mb-8 trims the gap
-              to the headline. */}
+          {/* Centred above the headline on every screen size, with breathing
+              room between the two. */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="-mb-8 flex justify-center lg:justify-start"
+            className="mb-8 flex justify-center"
           >
             <ChromeLogo className="size-40 sm:size-52" />
           </motion.div>
@@ -65,7 +65,7 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
-          className="mx-auto w-full max-w-md lg:max-w-none"
+          className="mx-auto w-full max-w-md self-center lg:max-w-none"
         >
           <SystemCards />
         </motion.div>
