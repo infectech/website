@@ -5,31 +5,27 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
+// Attributed by brand, not by person: no contact name was supplied for these.
 const testimonials = [
   {
-    quote: "Setup took 10 minutes. I wish I had this three years ago.",
-    role: "Seller using the AmarBiz",
-    location: "Chattogram",
+    quote: "The website brings us more sales.",
+    role: "Owner, Rookiesdnmco",
   },
   {
-    quote: "AI analytics showed exactly which products were bleeding money.",
-    role: "Seller using the AmarBiz",
-    location: "Chattogram",
+    quote: "Since the site went live we get more sales.",
+    role: "Owner, Orvaze",
   },
   {
-    quote: "COD reconciliation went from three hours to thirty seconds.",
-    role: "Seller using the AmarBiz",
-    location: "Rajshahi",
+    quote: "The website is where most of our sales come from now.",
+    role: "Owner, Silverspacefits",
   },
   {
-    quote: "Excel caused constant errors. Now everything is automatic, with no room for mistakes.",
-    role: "Landlord using Barighor",
-    location: "Chittagong",
+    quote: "PrimeOMS is a dealbreaker — it can handle everything.",
+    role: "Merchant running on PrimeOMS",
   },
   {
-    quote: "Tenants can see their own balance now. They don't need to keep asking me.",
-    role: "Landlord using Barighor",
-    location: "Sylhet",
+    quote: "The website opened us up to the internet and brought us more marketing reach.",
+    role: "Owner, Grameen Pest Control",
   },
 ];
 
@@ -69,7 +65,7 @@ export default function Testimonials() {
                 &ldquo;{testimonials[index].quote}&rdquo;
               </p>
               <p className="text-sm text-text-secondary">
-                {testimonials[index].role} - {testimonials[index].location}
+                {testimonials[index].role}
               </p>
             </motion.div>
           </AnimatePresence>

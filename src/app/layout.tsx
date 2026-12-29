@@ -111,10 +111,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {/*
-          Runs before the overlay below is parsed, so a reload within the same
-          visit never flashes the greeting: the server cannot know whether this
-          visitor has been greeted, so the markup always contains the overlay
-          and this hides it before it can paint. GreetingIntro then unmounts it.
+          Runs before the overlay below is parsed, so neither a reload within
+          the same visit nor a reduced-motion visitor flashes the greeting:
+          the server cannot know either condition, so the markup always
+          contains the overlay and this hides it before it can paint.
+          GreetingIntro then unmounts it.
 
           It injects its own style element rather than relying on a rule in
           globals.css, which is loaded asynchronously and is measurably not yet
@@ -123,7 +124,7 @@ export default function RootLayout({
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('infectech:intro-seen')==='1'){var s=document.createElement('style');s.textContent='#greeting-intro{display:none!important}';document.head.appendChild(s)}}catch(e){}`,
+            __html: `try{var hide=window.matchMedia('(prefers-reduced-motion: reduce)').matches;try{hide=hide||sessionStorage.getItem('infectech:intro-seen')==='1'}catch(e){}if(hide){var s=document.createElement('style');s.textContent='#greeting-intro{display:none!important}';document.head.appendChild(s)}}catch(e){}`,
           }}
         />
         <GreetingIntro />

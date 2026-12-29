@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import useSafeReducedMotion from "@/lib/useSafeReducedMotion";
 
@@ -59,22 +59,23 @@ export default function GreetingIntro() {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [done, setDone] = useState(false);
-  // Set in the effect below, and read by the scroll-lock effect in the same
-  // commit — `done` has not re-rendered yet at that point, so without this the
-  // lock is applied and immediately reverted on every already-greeted load.
-  const greetedRef = useRef(false);
 
-  // `reduce` is false until after mount, so the overlay renders for a single
-  // frame and then dismisses instantly — no animation, no hydration mismatch.
+  // `reduce` is false until after mount, but the layout script hides the
+  // overlay before first paint for reduced-motion visitors. Once the hook
+  // resolves, this unmounts it without animation or a hydration mismatch.
   const visible = !done && !reduce;
 
   useEffect(() => {
-    if (reduce) return;
+    if (
+      reduce ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
     // Second visit within the session: the layout script has already hidden
     // the overlay, so take it down without running the sequence at all.
     if (alreadyGreeted()) {
-      greetedRef.current = true;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reading sessionStorage, an external store, not derivable from props/state
       setDone(true);
       return;
@@ -90,17 +91,6 @@ export default function GreetingIntro() {
     return () => timers.forEach(window.clearTimeout);
   }, [reduce]);
 
-  // Released as soon as the panel starts lifting, not when it unmounts — the
-  // page is uncovering underneath for that whole travel, so it should scroll.
-  useEffect(() => {
-    if (!visible || leaving || greetedRef.current) return;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-    };
-  }, [visible, leaving]);
-
   if (!visible) return null;
 
   return (
@@ -112,10 +102,11 @@ export default function GreetingIntro() {
       animate={{ y: leaving ? "-100%" : "0%" }}
       transition={{ duration: EXIT_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
       id="greeting-intro"
-      // Sized with dvh rather than bottom-0: iOS keeps a fixed element at the
-      // small-viewport height while the page is scroll-locked, but a swipe
-      // during the intro still collapses the address bar, uncovering a strip
-      // of the page below the panel. dvh follows the toolbar instead.
+      // Sized with dvh rather than bottom-0: the page remains scrollable
+      // underneath, so a swipe during the intro can collapse the address
+      // bar and uncover a strip below a small-viewport-height panel. dvh
+      // follows the toolbar instead. pointer-events-none also keeps the
+      // hero clickable underneath; nothing here locks scrolling.
       className="fixed inset-x-0 top-0 h-dvh z-[100] flex flex-col items-center justify-center bg-bg-primary pointer-events-none"
       aria-hidden="true"
     >
